@@ -1,2 +1,2 @@
-# personal-website
-My website project
+# Dylan Wolfschoon Website
+My Personal Website
