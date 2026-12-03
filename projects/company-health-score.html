@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of a computer science student at Florida State University.">
+  <title>Company Data Health Score | Dylan Wolfschoon</title>
+  <link rel="stylesheet" href="../styles.css?v=health-score">
+  <script src="../script.js?v=health-score" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap" id="top">
+    <a class="wordmark" href="../index.html">Dylan Wolfschoon<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html">About</a>
+      <a href="../experience.html">Experience</a>
+      <a href="../projects.html" aria-current="location">Projects</a>
+      <a href="../involvement.html">Involvement</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="main">
+    <article class="section project-detail health-case-study" aria-labelledby="project-title">
+      <a class="project-back" href="../projects.html">Back to Projects</a>
+      <header>
+        <p class="eyebrow">Professional Project · PX Inc.</p>
+        <h1 class="page-title" id="project-title">Company Data Health Score</h1>
+        <p class="intro">An automated CRM data quality scoring and monitoring system developed during my Revenue Operations internship.</p>
+      </header>
+      <ul class="technology-list" role="list" aria-label="Technologies">
+        <li class="tag">Python</li>
+        <li class="tag">React</li>
+        <li class="tag">HubSpot CRM</li>
+        <li class="tag">HubSpot API</li>
+        <li class="tag">REST APIs</li>
+        <li class="tag">Data Analytics</li>
+        <li class="tag">Automation</li>
+      </ul>
+      <section aria-labelledby="health-overview">
+        <h2 id="health-overview">Project Overview</h2>
+        <p class="muted">During my Revenue Operations internship at PX Inc., I designed and developed an automated Company Data Health Score system to evaluate the completeness and quality of target account information within HubSpot CRM.</p>
+        <p class="muted">The system converts multiple CRM data quality indicators into a standardized, weighted 100-point score so users can identify incomplete records, monitor account health, and prioritize improvements.</p>
+      </section>
+      <section aria-labelledby="health-metrics">
+        <h2 id="health-metrics">Project at a Glance</h2>
+        <dl class="project-metrics">
+          <div><dt>Weighted scoring model</dt><dd>100 Points</dd></div>
+          <div><dt>Automated recalculation</dt><dd>Daily</dd></div>
+          <div><dt>Health classifications</dt><dd>3 Tiers</dd></div>
+          <div><dt>Integrated CRM platform</dt><dd>HubSpot</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="health-problem">
+        <h2 id="health-problem">The Business Problem</h2>
+        <p class="muted">Incomplete, inconsistent, and outdated CRM information makes it difficult for teams to manage target accounts and maintain reliable business data.</p>
+        <p class="muted">The objective was to standardize and automate how teams evaluate company data quality, identify missing information, and track the health of individual accounts.</p>
+      </section>
+      <section aria-labelledby="health-solution">
+        <h2 id="health-solution">The Solution</h2>
+        <p class="muted">The Python scoring engine retrieves company properties through the HubSpot API, evaluates predefined criteria, and calculates a weighted score for each target account. It classifies companies as Healthy, Needs Work, or Critical.</p>
+        <p class="muted">Indicators included primary contact assignment, website availability, and recent contact activity. The system writes scores back to HubSpot so users can monitor account health in dashboards and on a custom React app card.</p>
+      </section>
+      <section aria-labelledby="health-architecture">
+        <h2 id="health-architecture">System Architecture</h2>
+        <ol class="health-flow" role="list">
+          <li>
+            <h3>HubSpot CRM</h3>
+            <p class="muted">Retrieve target account information.</p>
+          </li>
+          <li>
+            <h3>Python Scoring Engine</h3>
+            <p class="muted">Validate properties and apply weighted scoring logic.</p>
+          </li>
+          <li>
+            <h3>Health Classification</h3>
+            <p class="muted">Assign a score and health category.</p>
+          </li>
+          <li>
+            <h3>HubSpot API</h3>
+            <p class="muted">Update company records.</p>
+          </li>
+          <li>
+            <h3>Visualization Layer</h3>
+            <p class="muted">Display scores in CRM dashboards and a custom React app card.</p>
+          </li>
+        </ol>
+        <p class="health-schedule"><strong>Daily recalculation</strong> <span class="muted">Automation coordinated with the Business Intelligence team runs the scoring workflow daily.</span></p>
+      </section>
+      <section aria-labelledby="health-contributions">
+        <h2 id="health-contributions">My Contributions</h2>
+        <ul class="contributions muted">
+          <li>Designed and implemented the weighted 100-point scoring methodology.</li>
+          <li>Developed Python scripts to retrieve, evaluate, and update CRM data through the HubSpot API.</li>
+          <li>Defined data quality indicators and health classifications.</li>
+          <li>Created HubSpot dashboards to visualize missing information and company data health.</li>
+          <li>Developed a custom React app card to display health scores within individual company records.</li>
+          <li>Collaborated with the Business Intelligence team to automate daily score recalculations.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="health-outcome">
+        <h2 id="health-outcome">Project Outcome</h2>
+        <p class="muted">Delivered a functional prototype that continued to be used after my internship. It gave teams a standardized way to monitor CRM data health, identify missing account information, and support ongoing improvements.</p>
+        <p class="muted">Daily automation reduced the need to recalculate account health scores manually.</p>
+      </section>
+      <aside class="dataset-note" aria-labelledby="health-confidentiality">
+        <h2 id="health-confidentiality">Confidentiality</h2>
+        <p class="muted">The original source code, internal business logic, and company data are confidential to PX Inc.</p>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="footer wrap">
+    <span>Dylan Wolfschoon</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>

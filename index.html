@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of a computer science student at Florida State University.">
+  <title>Dylan Wolfschoon</title>
+  <link rel="stylesheet" href="styles.css?v=terminal">
+  <script src="script.js?v=terminal-profiles" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap" id="top">
+    <a class="wordmark" href="index.html">Dylan Wolfschoon<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html" aria-current="page">About</a>
+      <a href="experience.html">Experience</a>
+      <a href="projects.html">Projects</a>
+      <a href="involvement.html">Involvement</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero" id="about" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">// About me</p>
+        <h1 id="intro-title">Dylan Wolfschoon<span>.</span></h1>
+        <p class="hero-subtitle" aria-hidden="true">Computer Science Student</p>
+        <p class="intro">I'm a Computer Science student at Florida State University, originally from Panama.</p>
+        <!-- Replace this line with a short personal bio. -->
+        <p class="muted">I enjoy working with data, building things, and figuring out how technology can solve real-world problems. 
+          Always curious, always learning.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="resume.pdf">View my résumé</a>
+          <a class="button" href="projects.html">Explore my projects</a>
+        </div>
+      </div>
+      <div class="hero-profile">
+        <div class="portrait">
+          <img src="dylan.JPEG" width="2304" height="1536" alt="Portrait of Dylan Wolfschoon">
+        </div>
+        <div class="profile">
+          <p class="profile-tab">dylan.json</p>
+          <pre><code>{
+  <span>"university"</span>: "Florida State University",
+  <span>"major"</span>: "Computer Science",
+  <span>"minor"</span>: "Statistics",
+  <span>"year"</span>: "Junior"
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="technical-skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Programming Languages</h3>
+          <ul class="technology-list" role="list">
+            <li class="tag">Python</li>
+            <li class="tag">SQL</li>
+            <li class="tag">C++</li>
+            <li class="tag">JavaScript</li>
+            <li class="tag">HTML &amp; CSS</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Data Science &amp; Analytics</h3>
+          <ul class="technology-list" role="list">
+            <li class="tag">Pandas</li>
+            <li class="tag">NumPy</li>
+            <li class="tag">Matplotlib</li>
+            <li class="tag">Seaborn</li>
+            <li class="tag">Microsoft Power BI</li>
+            <li class="tag">Microsoft Excel</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools &amp; Platforms</h3>
+          <ul class="technology-list" role="list">
+            <li class="tag">Git</li>
+            <li class="tag">GitHub</li>
+            <li class="tag">HubSpot CRM</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Technical Competencies</h3>
+          <ul class="technology-list" role="list">
+            <li class="tag">REST APIs</li>
+            <li class="tag">Data Integration</li>
+            <li class="tag">Data Visualization</li>
+            <li class="tag">Process Automation</li>
+            <li class="tag">Object-Oriented Programming</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="interactive-terminal" aria-labelledby="terminal-title">
+      <h2 id="terminal-title">// Interactive Terminal</h2>
+      <div class="profile terminal">
+        <div class="profile-tab terminal-header">
+          <span class="terminal-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>dylan@portfolio: ~</span>
+        </div>
+        <div class="terminal-output" role="log" aria-label="Terminal output" tabindex="0">
+          <p>Welcome to my portfolio terminal.
+Type 'help' to see available commands.</p>
+        </div>
+        <form class="terminal-form" hidden>
+          <label class="terminal-prompt" for="terminal-input">visitor@portfolio:~$</label>
+          <input id="terminal-input" type="text" aria-label="Terminal command" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </form>
+        <div class="terminal-shortcuts" aria-label="Command shortcuts" hidden>
+          <button class="button" type="button">help</button>
+          <button class="button" type="button">skills</button>
+          <button class="button" type="button">projects</button>
+          <button class="button" type="button">clear</button>
+        </div>
+        <div hidden>
+          <a data-profile href="https://www.linkedin.com/in/dylan-wolfschoon-335587274/">LinkedIn</a>
+          <a data-profile href="https://github.com/dywolf09">GitHub</a>
+          <a href="mailto:dywolf09@gmail.com">Email</a>
+        </div>
+        <noscript><p class="terminal-fallback muted">Enable JavaScript to run terminal commands.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>Dylan Wolfschoon</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
