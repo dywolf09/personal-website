@@ -311,7 +311,43 @@ h3 { font-size: 1.15rem; }
   object-fit: contain;
 }
 .image-lightbox button { cursor: pointer; }
-.dashboard-screenshots a[aria-haspopup="dialog"] { cursor: zoom-in; }
+.image-lightbox-controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+.image-lightbox-controls[hidden] { display: none; }
+.image-lightbox:has(.image-lightbox-controls:not([hidden])) img {
+  max-height: min(72dvh, calc(100dvh - 9rem));
+}
+.image-lightbox-caption { margin-top: .5rem; font-size: .875rem; }
+.dashboard-screenshots a[aria-haspopup="dialog"], .datathon-gallery a[aria-haspopup="dialog"] { cursor: zoom-in; }
+
+.datathon-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.datathon-gallery figure { min-width: 0; margin: 0; }
+.datathon-gallery a {
+  display: block;
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: .4rem;
+  background: var(--panel);
+}
+.datathon-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: inherit;
+}
+.datathon-gallery figcaption { margin-top: .5rem; font-size: .875rem; }
+.datathon-gallery a:is(:hover, :focus-visible) { border-color: var(--accent); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .datathon-gallery a { transition: transform var(--interaction-duration) var(--motion-ease), border-color var(--interaction-duration) ease; }
+  .datathon-gallery a:hover { z-index: 1; transform: scale(1.025); }
+}
 
 .visually-hidden {
   position: absolute;
@@ -406,6 +442,7 @@ h3 { font-size: 1.15rem; }
 }
 
 @media (max-width: 34rem) {
+  .datathon-gallery { grid-template-columns: 1fr; }
   .project-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wrap { width: calc(100% - 2rem); }
   .entry { grid-template-columns: 1fr; }

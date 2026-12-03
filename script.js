@@ -30,38 +30,76 @@ function addScrollProgress() {
 }
 
 function addLightbox() {
-  const links = document.querySelectorAll(".project-detail a:has(img)");
+  const links = Array.from(document.querySelectorAll(".project-detail a:has(img), [data-lightbox-gallery] a:has(img)"));
   if (!links.length || typeof HTMLDialogElement === "undefined" ||
       !("showModal" in HTMLDialogElement.prototype)) return;
 
   const dialog = document.createElement("dialog");
   dialog.className = "image-lightbox";
-  dialog.setAttribute("aria-label", "Enlarged project image");
+  dialog.setAttribute("aria-label", "Enlarged image");
   const close = document.createElement("button");
   close.type = "button";
   close.className = "button";
   close.textContent = "Close";
   close.autofocus = true;
   const image = document.createElement("img");
-  dialog.append(close, image);
+  const toolbar = document.createElement("div");
+  toolbar.className = "image-lightbox-controls";
+  const caption = document.createElement("p");
+  caption.className = "image-lightbox-caption muted";
+  caption.setAttribute("aria-live", "polite");
+  const previous = document.createElement("button");
+  const next = document.createElement("button");
+  for (const [button, title] of [[previous, "Previous"], [next, "Next"]]) {
+    button.type = "button";
+    button.className = "button";
+    button.textContent = title;
+    toolbar.append(button);
+  }
+  dialog.append(close, toolbar, image, caption);
   document.body.append(dialog);
 
   let opener;
+  let gallery = [];
+  let current = 0;
+
+  function showImage(index) {
+    current = (index + gallery.length) % gallery.length;
+    const link = gallery[current];
+    image.alt = link.querySelector("img").alt;
+    image.src = link.href;
+    const text = link.closest("figure")?.querySelector("figcaption")?.textContent.trim();
+    caption.hidden = gallery.length < 2 || !text;
+    caption.textContent = caption.hidden ? "" : `${current + 1} / ${gallery.length} · ${text}`;
+    toolbar.hidden = gallery.length < 2;
+  }
+
   links.forEach(link => {
     link.setAttribute("aria-haspopup", "dialog");
     link.addEventListener("click", event => {
       if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
       opener = link;
-      image.alt = link.querySelector("img").alt;
-      image.src = link.href;
+      const group = link.closest("[data-lightbox-gallery]");
+      gallery = group ? links.filter(item => item.closest("[data-lightbox-gallery]") === group) : [link];
+      showImage(gallery.indexOf(link));
       dialog.showModal();
     });
   });
 
   close.addEventListener("click", () => dialog.close());
+  previous.addEventListener("click", () => showImage(current - 1));
+  next.addEventListener("click", () => showImage(current + 1));
+  dialog.addEventListener("keydown", event => {
+    if (gallery.length < 2 || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    showImage(current + (event.key === "ArrowLeft" ? -1 : 1));
+  });
   dialog.addEventListener("click", event => {
-    if (event.target === dialog) dialog.close();
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
   dialog.addEventListener("close", () => opener?.focus());
 }
@@ -149,7 +187,7 @@ function observeContent() {
   });
 
   document.querySelectorAll(
-    "#technical-skills, #interactive-terminal, .project-detail > section, .project-detail > aside, .project-metrics"
+    "#technical-skills, #interactive-terminal, .datathon-gallery, .project-detail > section, .project-detail > aside, .project-metrics"
   ).forEach(element => observer.observe(element));
 }
 
