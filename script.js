@@ -236,7 +236,7 @@ function addTerminal() {
       "Implemented HubSpot Help Desk, Customer Portal, and compliance workflows. Built the automated 100-point Company Health Score using Python, the HubSpot API, dashboards, and a React app card.",
       "Type 'open experience' for the full entry."
     ].join("\n\n"))]],
-    ["projects", ["List portfolio projects", () => print("AI & Data Science Job Market Analysis (2020–2026)\nCompany Data Health Score\nMatchJob\n\nType 'open projects' to see details.")]],
+    ["projects", ["List portfolio projects", () => print("AI & Data Science Job Market Analysis (2020–2026)\nCompany Data Health Score\nMatchob · GitHub repository\n\nType 'open projects' to view the project cards.")]],
     ["involvement", ["List extracurricular activities", () => print("FEPIMCTI 2026 Datathon · April 2026 · 3rd place\nCollaborated with a multidisciplinary team on a model to predict prolonged ICU stays.")]],
     ["open projects", ["Go to Projects", () => go("projects.html")]],
     ["open experience", ["Go to Experience", () => go("experience.html")]],
