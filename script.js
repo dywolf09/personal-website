@@ -220,7 +220,8 @@ function addTerminal() {
     ["about", ["Read my introduction", () => print(`${read("#about .intro")}\n${read("#about .muted")}`)]],
     ["whoami", ["Show my profile", () => print([
       read(".footer span"), "Florida State University", "Computer Science · Statistics minor",
-      "Interests: data, building things, and solving real-world problems with technology."
+      "Incoming Library Data Integration Intern · FSU Libraries · Spring 2027",
+      "Interests: Data Analytics, Data Science, and Data Engineering."
     ].join("\n"))]],
     ["skills", ["List skills by category", () => {
       const groups = Array.from(document.querySelectorAll(".skill-group"), group => {
@@ -230,6 +231,7 @@ function addTerminal() {
       print(groups.join("\n\n"));
     }]],
     ["experience", ["Summarize my experience", () => print([
+      "Incoming Library Data Integration Intern · Florida State University Libraries · Tallahassee, Florida, USA · Spring 2027\nFocus: data integration, data management, and supporting data-driven library operations.",
       "Revenue Operations Intern · PX Inc. · Panama City, Panama · March–July 2026",
       "Improved CRM infrastructure and data quality through HubSpot workflows, integrations, custom objects, migrations, and validation.",
       "Built internal tools using Python, React, the Slack API, and HubSpot developer tools. Partnered with Business Intelligence on Apache Airflow automations, field mapping, and revenue reporting.",

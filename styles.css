@@ -276,6 +276,8 @@ h3 { font-size: 1.15rem; }
 
 .tag { justify-self: start; padding: .15rem .5rem; border-radius: .25rem; background: #103440; }
 .experience-details { display: grid; gap: 1.25rem; }
+#experience .entry + .entry { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.entry-status { display: grid; justify-items: start; gap: .4rem; }
 .role-title { margin: 0; font-size: clamp(1.4rem, 3vw, 1.75rem); }
 .experience-details .organization { margin-block: .35rem .1rem; }
 .contributions { margin: .65rem 0 0; padding-inline-start: 1.25rem; }
